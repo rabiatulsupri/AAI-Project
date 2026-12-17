@@ -1,0 +1,26 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// One row per sent request (docs/specs/02-design.md, section 1).
+// The honeypot field is never stored.
+model requests {
+  id              Int      @id @default(autoincrement())
+  requester_name  String
+  requester_email String
+  organisation    String
+  preferred_topic String
+  format          String
+  preferred_date  DateTime
+  attendees       Int
+  notes           String?
+  created_at      DateTime @default(now())
+}
