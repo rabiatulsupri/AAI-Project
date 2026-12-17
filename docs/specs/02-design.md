@@ -32,7 +32,7 @@ One table only. The honeypot field is never stored.
 9. **Server is the gate.** All rules 1–5 and 8 run in the server action when Send is clicked. Browser checks are a courtesy, never the real gate.
 10. **Plain text always.** Anything typed is shown as text, never as HTML, on both screens.
 11. **Simple errors.** Error messages say what to fix in plain words. A database failure shows one friendly message ("Something went wrong. Please try again.") with the form kept filled — no technical details.
-12. **Team reads in Prisma Studio.** The app shows no list of saved requests (until U8, Low) and nothing personal from the database on any screen.
+12. **Team reads in Prisma Studio.** The app has no review screen. The optional team list at `/requests` (U8, Low) shows organisation, topic, format, date, attendees and created_at only — never names, emails or notes.
 
 ## 3. Technology
 
@@ -50,6 +50,7 @@ One table only. The honeypot field is never stored.
 |-------|-----|---------------|--------|
 | `/` | Anyone (public) | The request form and its errors | To do |
 | `/thank-you` | Anyone (public) | "Request received", session summary, link to send another | To do |
+| `/requests` | Anyone (public link; the team's simple view) | Simple list of saved requests, newest first: organisation, topic, format, date, attendees, sent-at. No names, emails or notes. | To do |
 
 ### `/` — Request form (match `design/ui-template.png`)
 
@@ -79,6 +80,8 @@ Same header, left intro shortened to "Thank you.", and a white card: "Request re
 | `src/app/thank-you/page.tsx` | The thank-you screen with the summary |
 | `src/app/actions.ts` | Server action: honeypot check → validation → save → redirect |
 | `src/lib/validation.ts` | Rules 1–5 as plain functions, used by the action and the tests |
+| `src/lib/db.ts` | The one shared Prisma client (with the SQLite adapter), used by the action and the team list |
+| `src/app/requests/page.tsx` | The simple team list (U8, Low) — newest first, no names, emails or notes |
 | `src/components/` | Small pieces: labelled field, radio cards, error text, summary rows |
 | `tests/validation.test.ts` | Automated checks for the rules (AC-12) |
 

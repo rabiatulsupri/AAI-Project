@@ -12,14 +12,14 @@ message (`feat: …`, `chore: …` — see AGENTS.md) before starting the next t
 
 | Status | # | Task | Priority | Checks (from requirements §4) |
 |--------|---|------|----------|-------------------------------|
-| To do | 1 | Set up the app | High | AC-01 (header, footer, styling only) |
-| To do | 2 | Create the requests table | High | AC-11 (table side) |
-| To do | 3 | Build the form screen | High | AC-01 |
-| To do | 4 | Write the validation rules and tests | High | AC-12 |
-| To do | 5 | Wire Send: check, save, show errors | High | AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-11 |
-| To do | 6 | Build the thank-you page | High | AC-02, AC-08, AC-09 |
-| To do | 7 | Add the honeypot spam guard | Medium | AC-10 |
-| To do | 8 | Simple list of saved requests | Low | U8 |
+| Done | 1 | Set up the app | High | AC-01 (header, footer, styling only) |
+| Done | 2 | Create the requests table | High | AC-11 (table side) |
+| Done | 3 | Build the form screen | High | AC-01 |
+| Done | 4 | Write the validation rules and tests | High | AC-12 |
+| Done | 5 | Wire Send: check, save, show errors | High | AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-11 |
+| Done | 6 | Build the thank-you page | High | AC-02, AC-08, AC-09 |
+| Done | 7 | Add the honeypot spam guard | Medium | AC-10 |
+| Done | 8 | Simple list of saved requests | Low | U8 |
 
 ---
 
